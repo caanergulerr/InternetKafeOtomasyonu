@@ -1,0 +1,404 @@
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\İnternetKafeOtomasyonu.exe
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\İnternetKafeOtomasyonu.deps.json
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\İnternetKafeOtomasyonu.runtimeconfig.json
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\İnternetKafeOtomasyonu.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\İnternetKafeOtomasyonu.pdb
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraCharts.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Charts.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.CodeParser.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Data.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Data.Desktop.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.DataAccess.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.DataAccess.v24.1.UI.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.DataVisualization.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Diagram.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Drawing.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraGauges.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Images.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Map.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Mvvm.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Office.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Pdf.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Pdf.v24.1.Drawing.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.PivotGrid.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Printing.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraReports.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.RichEdit.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.RichEdit.v24.1.Export.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraScheduler.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraScheduler.v24.1.Core.Desktop.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Sparkline.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.SpellChecker.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Spreadsheet.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraTreeMap.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.TreeMap.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Utils.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Utils.v24.1.UI.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraNavBar.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraWizard.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraCharts.v24.1.Extensions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraCharts.v24.1.UI.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraCharts.v24.1.Wizard.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraDiagram.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraDialogs.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Dialogs.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraGantt.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraGauges.v24.1.Presets.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraGauges.v24.1.Win.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraGrid.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraMap.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraBars.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraEditors.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraLayout.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraPdfViewer.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraPivotGrid.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraPrinting.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraReports.v24.1.Extensions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraRichEdit.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraScheduler.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraScheduler.v24.1.Extensions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraScheduler.v24.1.Reporting.Extensions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraScheduler.v24.1.Reporting.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraSpellChecker.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraSpreadsheet.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraTreeList.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraTreeMap.v24.1.UI.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraVerticalGrid.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Xpo.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.ObjectPool.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.Data.SqlClient.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.ServiceModel.Http.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.ServiceModel.NetFramingBase.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.ServiceModel.NetTcp.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.ServiceModel.Primitives.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\cs\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\de\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\es\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\fr\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\it\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ja\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ko\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pl\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pt-BR\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ru\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\tr\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hans\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hant\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\cs\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\de\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\es\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\fr\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\it\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ja\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ko\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pl\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pt-BR\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ru\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\tr\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hans\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hant\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\cs\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\de\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\es\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\fr\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\it\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ja\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ko\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pl\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pt-BR\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ru\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\tr\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hans\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hant\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\cs\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\de\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\es\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\fr\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\it\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ja\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ko\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pl\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pt-BR\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ru\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\tr\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hans\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hant\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-arm64\native\sni.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-x64\native\sni.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-x86\native\sni.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.csproj.AssemblyReference.cache
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.Form1.resources
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.Properties.Resources.resources
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.csproj.GenerateResource.cache
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.AssemblyInfoInputs.cache
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.AssemblyInfo.cs
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.csproj.CoreCompileInputs.cache
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\_nternet.6C0B3DD3.Up2Date
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\refint\İnternetKafeOtomasyonu.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.pdb
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.genruntimeconfig.cache
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\ref\İnternetKafeOtomasyonu.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\İnternetKafeOtomasyonu.exe
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\İnternetKafeOtomasyonu.deps.json
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\İnternetKafeOtomasyonu.runtimeconfig.json
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\İnternetKafeOtomasyonu.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\İnternetKafeOtomasyonu.pdb
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Azure.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Azure.Identity.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraCharts.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Charts.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.CodeParser.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Data.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Data.Desktop.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.DataAccess.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.DataAccess.v24.1.UI.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.DataVisualization.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Diagram.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Drawing.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraGauges.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Images.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Map.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Mvvm.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Office.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Pdf.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Pdf.v24.1.Drawing.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.PivotGrid.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Printing.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraReports.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.RichEdit.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.RichEdit.v24.1.Export.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraScheduler.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraScheduler.v24.1.Core.Desktop.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Sparkline.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.SpellChecker.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Spreadsheet.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraTreeMap.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.TreeMap.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Utils.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Utils.v24.1.UI.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraNavBar.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraWizard.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraCharts.v24.1.Extensions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraCharts.v24.1.UI.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraCharts.v24.1.Wizard.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraDiagram.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraDialogs.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Dialogs.v24.1.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraGantt.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraGauges.v24.1.Presets.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraGauges.v24.1.Win.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraGrid.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraMap.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraBars.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraEditors.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraLayout.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraPdfViewer.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraPivotGrid.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraPrinting.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraReports.v24.1.Extensions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraRichEdit.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraScheduler.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraScheduler.v24.1.Extensions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraScheduler.v24.1.Reporting.Extensions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraScheduler.v24.1.Reporting.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraSpellChecker.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraSpreadsheet.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraTreeList.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraTreeMap.v24.1.UI.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.XtraVerticalGrid.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\DevExpress.Xpo.v24.1.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Humanizer.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.CodeAnalysis.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.CodeAnalysis.Workspaces.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Data.SqlClient.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.SqlServer.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyModel.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.ObjectPool.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Identity.Client.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Identity.Client.NativeInterop.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Logging.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Protocols.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Tokens.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.SqlServer.Server.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Web.WebView2.Core.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Web.WebView2.WinForms.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Microsoft.Web.WebView2.Wpf.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\Mono.TextTemplating.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.Composition.AttributedModel.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.Composition.Convention.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.Composition.Hosting.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.Composition.Runtime.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.Composition.TypedParts.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.Data.SqlClient.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.IO.Pipelines.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.Memory.Data.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.Runtime.Caching.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.ServiceModel.Http.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.ServiceModel.NetFramingBase.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.ServiceModel.NetTcp.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\System.ServiceModel.Primitives.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\de\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\es\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\it\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\cs\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\de\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\es\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\fr\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\it\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ja\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ko\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pl\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pt-BR\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ru\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\tr\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hans\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hant\System.ServiceModel.Http.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\cs\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\de\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\es\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\fr\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\it\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ja\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ko\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pl\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pt-BR\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ru\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\tr\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hans\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hant\System.ServiceModel.NetFramingBase.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\cs\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\de\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\es\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\fr\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\it\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ja\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ko\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pl\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pt-BR\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ru\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\tr\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hans\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hant\System.ServiceModel.NetTcp.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\cs\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\de\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\es\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\fr\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\it\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ja\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ko\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pl\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\pt-BR\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\ru\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\tr\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hans\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\zh-Hant\System.ServiceModel.Primitives.resources.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-arm64\native\msalruntime_arm64.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-x64\native\msalruntime.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-x86\native\msalruntime_x86.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-arm64\native\WebView2Loader.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-x64\native\WebView2Loader.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-x86\native\WebView2Loader.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-arm64\native\sni.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-x64\native\sni.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win-x86\native\sni.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\bin\Debug\net8.0-windows\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.csproj.AssemblyReference.cache
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.Form1.resources
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.Forms.ComputerEditorForm.resources
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.Forms.MasaDetayForm.resources
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.Properties.Resources.resources
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.csproj.GenerateResource.cache
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.AssemblyInfoInputs.cache
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.AssemblyInfo.cs
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.csproj.CoreCompileInputs.cache
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\_nternet.6C0B3DD3.Up2Date
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\refint\İnternetKafeOtomasyonu.dll
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.pdb
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\İnternetKafeOtomasyonu.genruntimeconfig.cache
+C:\Users\hp\Desktop\İnternetKafeOtomasyonu 2\İnternetKafeOtomasyonu\obj\Debug\net8.0-windows\ref\İnternetKafeOtomasyonu.dll

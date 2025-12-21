@@ -1,0 +1,6 @@
+@Galaxy.API_HostAddress = http://localhost:5193
+
+GET {{Galaxy.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
