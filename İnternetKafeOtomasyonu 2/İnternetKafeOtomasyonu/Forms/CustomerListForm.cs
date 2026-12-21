@@ -4,6 +4,7 @@ using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using İnternetKafeOtomasyonu.Data;
 using İnternetKafeOtomasyonu.Core.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace İnternetKafeOtomasyonu.Forms
 {
@@ -58,6 +59,9 @@ namespace İnternetKafeOtomasyonu.Forms
 
             if (XtraMessageBox.Show($"{selectedRow.Name} adlı müşteriyi silmek istediğinize emin misiniz?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
+                // Keep the customer's past sessions and reservations, only unlink them
+                _context.Sessions.Where(s => s.CustomerId == selectedRow.Id).ExecuteUpdate(s => s.SetProperty(x => x.CustomerId, (int?)null));
+                _context.Reservations.Where(r => r.CustomerId == selectedRow.Id).ExecuteUpdate(s => s.SetProperty(x => x.CustomerId, (int?)null));
                 _context.Customers.Remove(selectedRow);
                 _context.SaveChanges();
                 LoadCustomers();

@@ -1,11 +1,14 @@
 import { FormEvent, useState } from 'react';
 import { X } from 'lucide-react';
 import { Computer, createReservation } from '../services/api';
+import { Account } from '../services/account';
 import { dayLabel, hhmm, sessionEnd, stateText, upcoming } from '../lib';
 
 interface Props {
     computer: Computer;
     initialHours?: number;
+    account: Account | null;
+    onShowAccount: () => void;
     onClose: () => void;
     onReserved: () => void;
 }
@@ -28,7 +31,7 @@ const errorText = (err: any) => {
     return 'Sunucuya ulaşılamadı. Birazdan yeniden dene.';
 };
 
-const DeskPanel = ({ computer, initialHours, onClose, onReserved }: Props) => {
+const DeskPanel = ({ computer, initialHours, account, onClose, onReserved, onShowAccount }: Props) => {
     const [initial] = useState(() => firstStart(computer));
     const [name, setName] = useState('');
     const [date, setDate] = useState(toDateInput(initial));
@@ -47,7 +50,7 @@ const DeskPanel = ({ computer, initialHours, onClose, onReserved }: Props) => {
     const submit = async (e: FormEvent) => {
         e.preventDefault();
         setError('');
-        if (!name.trim()) return setError('Rezervasyon için adını yaz.');
+        if (!account && !name.trim()) return setError('Rezervasyon için adını yaz.');
         if (!valid) return setError('Geçerli bir tarih ve saat seç.');
         if (start.getTime() < Date.now()) return setError('Başlangıç saati geçmişte kalıyor. Daha ileri bir saat seç.');
 
@@ -55,7 +58,7 @@ const DeskPanel = ({ computer, initialHours, onClose, onReserved }: Props) => {
         try {
             await createReservation({
                 computerId: computer.id,
-                customerName: name.trim(),
+                customerName: account ? undefined : name.trim(),
                 startTime: start.toISOString(),
                 endTime: end.toISOString(),
             });
@@ -119,16 +122,23 @@ const DeskPanel = ({ computer, initialHours, onClose, onReserved }: Props) => {
                         <p className="font-display text-lg font-semibold text-lamp">Masan ayrıldı</p>
                         <p className="mt-2">{computer.name}, {dayLabel(done.start).toLocaleLowerCase('tr-TR')} {hhmm(done.start)} – {hhmm(done.end)}.</p>
                         <p className="mt-1 text-sm text-haze">Geldiğinde kasada adını söylemen yeterli. Başlangıçtan 30 dakika sonra gelinmeyen rezervasyon iptal edilir.</p>
-                        <button type="button" onClick={onClose} className="chip mt-5">Salona dön</button>
+                        <div className="mt-5 flex flex-wrap gap-2"><button type="button" onClick={onClose} className="chip">Salona dön</button>
+                            {account && <button type="button" onClick={onShowAccount} className="chip">Rezervasyonlarım</button>}
+                        </div>
                     </div>
                 ) : closed ? (
                     <p className="text-haze">Bu masa şu an kullanıma kapalı. Salondan başka bir masa seç.</p>
                 ) : (
                     <form onSubmit={submit} noValidate className="space-y-4">
-                        <label className="block text-sm font-medium">
-                            Ad soyad
-                            <input className="field mt-1.5 text-base" value={name} onChange={e => setName(e.target.value)} autoComplete="name" />
-                        </label>
+                        {account ? (
+                            <p className="rounded-lg bg-desk px-4 py-3 text-sm">Rezervasyon <span className="font-semibold">{account.name}</span> adına, hesabına kaydedilecek.</p>
+                        ) : (
+                            <label className="block text-sm font-medium">
+                                Ad soyad
+                                <input className="field mt-1.5 text-base" value={name} onChange={e => setName(e.target.value)} autoComplete="name" />
+                                <span className="mt-1 block text-xs font-normal text-haze">Hesabınla giriş yaparsan rezervasyonlarını tek yerden takip edersin.</span>
+                            </label>
+                        )}
                         <div className="grid grid-cols-2 gap-3">
                             <label className="block text-sm font-medium">
                                 Gün

@@ -78,6 +78,20 @@ namespace İnternetKafeOtomasyonu
                 "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='#5c4aa8' d='M6 2h14l6 6v22H6z'/><path fill='#ffffff' d='M10 18h3v8h-3zM15 14h3v12h-3zM20 20h2v6h-2z'/></svg>",
                 () => new ManagerReportForm());
             ribbonPage1.Groups.Add(group);
+
+            var customers = new DevExpress.XtraBars.BarButtonItem { Caption = "Müşteriler", RibbonStyle = RibbonItemStyles.Large };
+            using (var stream = new System.IO.MemoryStream(Encoding.UTF8.GetBytes(
+                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle fill='#c0792f' cx='16' cy='10' r='6'/><path fill='#c0792f' d='M5 28c0-6 5-10 11-10s11 4 11 10z'/></svg>")))
+                customers.ImageOptions.SvgImage = DevExpress.Utils.Svg.SvgImage.FromStream(stream);
+            customers.ItemAppearance.Normal.Font = barButtonItem1.ItemAppearance.Normal.Font;
+            customers.ItemAppearance.Normal.Options.UseFont = true;
+            customers.ItemClick += (s, e) =>
+            {
+                using var form = new CustomerListForm();
+                form.ShowDialog(this);
+            };
+            ribbonControl1.Items.Add(customers);
+            ribbonPageGroup1.ItemLinks.Insert(ribbonPageGroup1.ItemLinks.IndexOf(barButtonItem2.Links[0]) + 1, customers);
         }
 
         private void InitializeContextMenu()
@@ -498,7 +512,7 @@ namespace İnternetKafeOtomasyonu
                 string.Join("\n", expired.Select(s => $"{s.Computer.Name}: {s.TotalPrice:C2}")));
         }
 
-        private void StartSession(Computer computer, bool isLimited, int durationMinutes)
+        private void StartSession(Computer computer, bool isLimited, int durationMinutes, int? customerId = null)
         {
 
 
@@ -507,6 +521,7 @@ namespace İnternetKafeOtomasyonu
             var session = new Session
             {
                 ComputerId = computer.Id,
+                CustomerId = customerId,
                 StartTime = DateTime.Now,
                 IsActive = true,
                 BasePrice = GetHourlyRate()
@@ -554,7 +569,7 @@ namespace İnternetKafeOtomasyonu
                     if (MessageBox.Show($"'{res.CustomerName}' için rezervasyonu başlatmak istiyor musunuz?\nSüre: {duration} dk", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
                         // Start Timed Session
-                        StartSession(pc, true, duration);
+                        StartSession(pc, true, duration, res.CustomerId);
 
                         // Mark reservation as completed (inactive) so it doesn't show as reserved anymore
                         res.IsActive = false;

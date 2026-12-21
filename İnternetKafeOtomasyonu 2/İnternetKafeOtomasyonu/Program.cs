@@ -27,7 +27,7 @@ namespace İnternetKafeOtomasyonu
                 // Initialize Database before UI
                 using (var context = new İnternetKafeOtomasyonu.Data.AppDbContext())
                 {
-                    context.Database.EnsureCreated(); // Create DB and schema if not exists
+                    context.EnsureDatabase(); // Create the database or add missing columns
                     InitalizeSeedData(context); // Legacy seeder
                     Data.DbSeeder.Seed(context); // New seeder for Games/Hardware
                 }

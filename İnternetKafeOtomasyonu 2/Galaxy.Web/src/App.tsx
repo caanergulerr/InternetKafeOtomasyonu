@@ -4,6 +4,8 @@ import { Computer, Suggestion, fetchComputers } from './services/api';
 import SeatMap from './components/SeatMap';
 import DeskPanel from './components/DeskPanel';
 import SeatAdvisor from './components/SeatAdvisor';
+import AccountPage from './components/AccountPage';
+import { useAccount } from './services/account';
 import { hhmm } from './lib';
 
 const unique = (xs: (string | null | undefined)[]) =>
@@ -27,6 +29,21 @@ function App() {
     const [gpu, setGpu] = useState('');
     const [cpu, setCpu] = useState('');
     const [suggestion, setSuggestion] = useState<Suggestion | null>(null);
+    const accountState = useAccount();
+    const { account } = accountState;
+
+    // Two views: the seat map and the customer's account (#hesap), so the back button works
+    const [view, setView] = useState(() => (location.hash === '#hesap' ? 'account' : 'map'));
+    useEffect(() => {
+        const onHash = () => setView(location.hash === '#hesap' ? 'account' : 'map');
+        window.addEventListener('hashchange', onHash);
+        return () => window.removeEventListener('hashchange', onHash);
+    }, []);
+    const go = (v: 'map' | 'account') => {
+        location.hash = v === 'account' ? 'hesap' : '';
+        setSelectedId(null);
+        window.scrollTo(0, 0);
+    };
 
     const loadData = useCallback(async () => {
         setLoading(true);
@@ -78,13 +95,22 @@ function App() {
     return (
         <div className="mx-auto max-w-[1400px] px-4 pb-16 sm:px-8">
             <header className="flex items-center justify-between gap-4 py-5">
-                <p className="font-display text-lg font-bold">Galaxy Net</p>
-                <button type="button" onClick={loadData} className="flex min-h-[44px] items-center gap-2 text-sm text-haze hover:text-star">
-                    <span className="tabular-nums">{updated ? `${hhmm(updated)} itibarıyla` : 'Yükleniyor'}</span>
-                    <RefreshCw size={18} className={loading ? 'animate-spin' : ''} aria-hidden />
-                    <span className="sr-only">Yenile</span>
-                </button>
+                <button type="button" onClick={() => go('map')} className="min-h-[44px] font-display text-lg font-bold">Galaxy Net</button>
+                <nav className="flex items-center gap-2 sm:gap-4">
+                    {view === 'map' && (
+                        <button type="button" onClick={loadData} className="flex min-h-[44px] items-center gap-2 text-sm text-haze hover:text-star">
+                            <span className="hidden tabular-nums sm:inline">{updated ? `${hhmm(updated)} itibarıyla` : 'Yükleniyor'}</span>
+                            <RefreshCw size={18} className={loading ? 'animate-spin' : ''} aria-hidden />
+                            <span className="sr-only">Yenile</span>
+                        </button>
+                    )}
+                    {view === 'account'
+                        ? <button type="button" onClick={() => go('map')} className="chip">Masalar</button>
+                        : <button type="button" onClick={() => go('account')} className="chip">{account ? account.name.split(' ')[0] : 'Giriş yap'}</button>}
+                </nav>
             </header>
+
+            {view === 'account' ? <AccountPage state={accountState} onBrowse={() => go('map')} /> : <>
 
             <div className="pb-8 pt-6 sm:pt-10">
                 <h1 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-bold leading-[1.1] [text-wrap:balance]" aria-live="polite">
@@ -146,7 +172,8 @@ function App() {
                     <>
                         <div className="fixed inset-0 z-10 bg-night/80 lg:hidden" onClick={() => setSelectedId(null)} aria-hidden />
                         <aside className="fixed inset-x-0 bottom-0 z-20 max-h-[90dvh] overflow-y-auto rounded-t-2xl bg-room lg:sticky lg:top-6 lg:z-auto lg:max-h-[calc(100dvh-3rem)] lg:rounded-2xl">
-                            <DeskPanel key={`${selected.id}-${suggestion?.hours ?? ''}`} computer={selected} initialHours={suggestion?.hours} onClose={() => setSelectedId(null)} onReserved={loadData} />
+                            <DeskPanel key={`${selected.id}-${suggestion?.hours ?? ''}`} computer={selected} initialHours={suggestion?.hours} account={account}
+                                onClose={() => setSelectedId(null)} onReserved={() => { loadData(); accountState.refresh(); }} onShowAccount={() => go('account')} />
                         </aside>
                     </>
                 ) : (
@@ -156,6 +183,7 @@ function App() {
                     </aside>
                 )}
             </div>
+            </>}
         </div>
     );
 }

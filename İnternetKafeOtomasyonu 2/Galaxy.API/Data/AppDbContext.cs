@@ -22,6 +22,16 @@ namespace İnternetKafeOtomasyonu.Data
                 ?? "Server=(localdb)\\MSSQLLocalDB;Database=InternetKafeDb;Trusted_Connection=True;TrustServerCertificate=True;");
         }
 
+        /// <summary>
+        /// Creates the database if needed and adds what later versions need.
+        /// EnsureCreated does not change an existing database, so new columns are added here.
+        /// </summary>
+        public void EnsureDatabase()
+        {
+            Database.EnsureCreated();
+            Database.ExecuteSqlRaw("IF COL_LENGTH('Reservations', 'CustomerId') IS NULL ALTER TABLE Reservations ADD CustomerId int NULL");
+        }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<ComputerGame>()

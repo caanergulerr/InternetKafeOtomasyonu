@@ -2,6 +2,8 @@ import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api';
 
+export const api = axios.create({ baseURL: API_URL });
+
 export interface Computer {
     id: number;
     name: string;
@@ -19,17 +21,17 @@ export interface Computer {
 }
 
 export const fetchComputers = async () => {
-    const response = await axios.get<Computer[]>(`${API_URL}/computers`);
+    const response = await api.get<Computer[]>('/computers');
     return response.data;
 };
 
 export const createReservation = async (reservation: {
     computerId: number;
-    customerName: string;
+    customerName?: string;
     startTime: string; // ISO string
     endTime: string;   // ISO string
 }) => {
-    const response = await axios.post(`${API_URL}/reservations`, reservation);
+    const response = await api.post('/reservations', reservation);
     return response.data;
 };
 
@@ -42,6 +44,6 @@ export interface Suggestion {
 }
 
 export const suggestSeats = async (text: string) => {
-    const response = await axios.post<Suggestion>(`${API_URL}/recommendations`, { text });
+    const response = await api.post<Suggestion>('/recommendations', { text });
     return response.data;
 };

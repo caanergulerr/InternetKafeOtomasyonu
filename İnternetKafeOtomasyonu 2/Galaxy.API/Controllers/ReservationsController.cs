@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using İnternetKafeOtomasyonu.Data;
 using İnternetKafeOtomasyonu.Core.Models;
+using Galaxy.API.Services;
 
 namespace Galaxy.API.Controllers
 {
@@ -10,10 +11,12 @@ namespace Galaxy.API.Controllers
     public class ReservationsController : ControllerBase
     {
         private readonly AppDbContext _context;
+        private readonly CustomerAuth _auth;
 
-        public ReservationsController(AppDbContext context)
+        public ReservationsController(AppDbContext context, CustomerAuth auth)
         {
             _context = context;
+            _auth = auth;
         }
 
         [HttpPost]
@@ -22,6 +25,12 @@ namespace Galaxy.API.Controllers
             // Reservations are stored and compared in UTC
             request.StartTime = AsUtc(request.StartTime);
             request.EndTime = AsUtc(request.EndTime);
+
+            // A signed-in customer's reservation is saved under their account and name
+            var customer = await _auth.GetCustomerAsync(Request);
+            var customerName = customer?.Name ?? request.CustomerName?.Trim();
+            if (string.IsNullOrEmpty(customerName))
+                return BadRequest("Rezervasyon için adını yaz.");
 
             if (request.StartTime >= request.EndTime)
                 return BadRequest("Bitiş saati başlangıç saatinden sonra olmalıdır.");
@@ -72,7 +81,8 @@ namespace Galaxy.API.Controllers
             var reservation = new Reservation
             {
                 ComputerId = request.ComputerId,
-                CustomerName = request.CustomerName,
+                CustomerName = customerName,
+                CustomerId = customer?.Id,
                 StartTime = request.StartTime,
                 EndTime = request.EndTime,
                 IsActive = true
@@ -98,7 +108,7 @@ namespace Galaxy.API.Controllers
         public class CreateReservationRequest
         {
             public int ComputerId { get; set; }
-            public string CustomerName { get; set; }
+            public string? CustomerName { get; set; }
             public DateTime StartTime { get; set; }
             public DateTime EndTime { get; set; }
         }
