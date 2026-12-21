@@ -27,9 +27,7 @@ namespace İnternetKafeOtomasyonu
                 // Initialize Database before UI
                 using (var context = new İnternetKafeOtomasyonu.Data.AppDbContext())
                 {
-                    context.Database.Migrate(); // Update DB schema
-                    // Data.DbSeeder.Seed(context); // New Seeder
-                    // Keep existing init for now if it exists, or just call:
+                    context.Database.EnsureCreated(); // Create DB and schema if not exists
                     InitalizeSeedData(context); // Legacy seeder
                     Data.DbSeeder.Seed(context); // New seeder for Games/Hardware
                 }

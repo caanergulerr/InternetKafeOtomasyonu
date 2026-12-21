@@ -17,7 +17,9 @@ namespace İnternetKafeOtomasyonu.Data
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server=.\\SQLEXPRESS;Database=InternetKafeDb;Trusted_Connection=True;TrustServerCertificate=True;");
+            // KAFE_DB can point the app at another database, for example a demo copy
+            optionsBuilder.UseSqlServer(Environment.GetEnvironmentVariable("KAFE_DB")
+                ?? "Server=(localdb)\\MSSQLLocalDB;Database=InternetKafeDb;Trusted_Connection=True;TrustServerCertificate=True;");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

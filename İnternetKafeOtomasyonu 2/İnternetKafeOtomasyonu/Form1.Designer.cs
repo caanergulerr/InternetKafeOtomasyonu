@@ -273,6 +273,7 @@
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "İnternetKafeOtomasyonu";
+            Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemComboBoxGames).EndInit();
             ((System.ComponentModel.ISupportInitialize)galleryControl1).EndInit();

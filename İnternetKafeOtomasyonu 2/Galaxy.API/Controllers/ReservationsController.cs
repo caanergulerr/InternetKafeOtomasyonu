@@ -19,6 +19,10 @@ namespace Galaxy.API.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateReservation([FromBody] CreateReservationRequest request)
         {
+            // Reservations are stored and compared in UTC
+            request.StartTime = AsUtc(request.StartTime);
+            request.EndTime = AsUtc(request.EndTime);
+
             if (request.StartTime >= request.EndTime)
                 return BadRequest("Bitiş saati başlangıç saatinden sonra olmalıdır.");
 
@@ -51,13 +55,16 @@ namespace Galaxy.API.Controllers
                 if (activeSession.EndTime == null)
                 {
                     // Open ended session - Block only immediate future (e.g., next 30 mins)
-                    if (request.StartTime < DateTime.Now.AddMinutes(30))
+                    if (request.StartTime < DateTime.UtcNow.AddMinutes(30))
                          return BadRequest("Bilgisayarda süresiz oturum açık.");
                 }
                 else
                 {
-                    // Fixed time session
-                    if (activeSession.StartTime < request.EndTime && activeSession.EndTime > request.StartTime)
+                    // Fixed time session. The desktop app stores session times in local time, so convert before comparing.
+                    var sessionStartUtc = DateTime.SpecifyKind(activeSession.StartTime, DateTimeKind.Local).ToUniversalTime();
+                    var sessionEndUtc = DateTime.SpecifyKind(activeSession.EndTime.Value, DateTimeKind.Local).ToUniversalTime();
+
+                    if (sessionStartUtc < request.EndTime && sessionEndUtc > request.StartTime)
                          return BadRequest($"Bilgisayarda şu an aktif oturum var. (Bitiş: {activeSession.EndTime})");
                 }
             }
@@ -83,6 +90,10 @@ namespace Galaxy.API.Controllers
                 reservation.EndTime
             });
         }
+
+        // Times sent with an offset arrive as Local; times without one are treated as UTC.
+        private static DateTime AsUtc(DateTime value) =>
+            value.Kind == DateTimeKind.Local ? value.ToUniversalTime() : DateTime.SpecifyKind(value, DateTimeKind.Utc);
 
         public class CreateReservationRequest
         {

@@ -1,247 +1,161 @@
-import { useEffect, useState } from 'react';
-import { Computer, fetchComputers } from './services/api';
-import ComputerCard from './components/ComputerCard';
-import ReservationModal from './components/ReservationModal';
-import { Gamepad2, RefreshCw, Filter, Monitor, Cpu, X, Eraser } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { RefreshCw } from 'lucide-react';
+import { Computer, Suggestion, fetchComputers } from './services/api';
+import SeatMap from './components/SeatMap';
+import DeskPanel from './components/DeskPanel';
+import SeatAdvisor from './components/SeatAdvisor';
+import { hhmm } from './lib';
+
+const unique = (xs: (string | null | undefined)[]) =>
+    [...new Set(xs.filter((x): x is string => !!x))].sort((a, b) => a.localeCompare(b, 'tr'));
+
+const LEGEND = [
+    ['Boş', 'bg-lamp border-lamp'],
+    ['Rezerve', 'bg-desk border-flare'],
+    ['Dolu', 'bg-desk border-line'],
+    ['Kapalı', 'border-dashed border-line'],
+];
 
 function App() {
     const [computers, setComputers] = useState<Computer[]>([]);
     const [loading, setLoading] = useState(true);
-    const [selectedComputer, setSelectedComputer] = useState<Computer | null>(null);
+    const [failed, setFailed] = useState(false);
+    const [updated, setUpdated] = useState<Date | null>(null);
+    const [selectedId, setSelectedId] = useState<number | null>(null);
 
-    // Filters
-    const [selectedCpu, setSelectedCpu] = useState<string | null>(null);
-    const [selectedGpu, setSelectedGpu] = useState<string | null>(null);
-    const [selectedGame, setSelectedGame] = useState<string | null>(null);
+    const [game, setGame] = useState<string | null>(null);
+    const [gpu, setGpu] = useState('');
+    const [cpu, setCpu] = useState('');
+    const [suggestion, setSuggestion] = useState<Suggestion | null>(null);
 
-    // UI State
-    const [isSidebarOpen, setIsSidebarOpen] = useState(false); // Default closed
-
-    const loadData = async () => {
+    const loadData = useCallback(async () => {
         setLoading(true);
         try {
-            const data = await fetchComputers();
-            setComputers(data);
+            setComputers(await fetchComputers());
+            setUpdated(new Date());
+            setFailed(false);
         } catch (err) {
             console.error(err);
+            setFailed(true);
         } finally {
             setLoading(false);
         }
-    };
+    }, []);
 
     useEffect(() => {
         loadData();
         const interval = setInterval(loadData, 30000);
         return () => clearInterval(interval);
+    }, [loadData]);
+
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSelectedId(null);
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
     }, []);
 
-    // Filter Logic
-    const uniqueCpus = [...new Set(computers.map(c => c.specs.cpu || 'N/A'))].filter(x => x !== 'N/A');
-    const uniqueGpus = [...new Set(computers.map(c => c.specs.gpu || 'N/A'))].filter(x => x !== 'N/A');
-    const uniqueGames = [...new Set(computers.flatMap(c => c.games || []))];
+    const games = useMemo(() => unique(computers.flatMap(c => c.games)), [computers]);
+    const gpus = useMemo(() => unique(computers.map(c => c.specs.gpu)), [computers]);
+    const cpus = useMemo(() => unique(computers.map(c => c.specs.cpu)), [computers]);
 
-    const filteredComputers = computers.filter(c => {
-        const cpuMatch = !selectedCpu || c.specs.cpu === selectedCpu;
-        const gpuMatch = !selectedGpu || c.specs.gpu === selectedGpu;
-        const gameMatch = !selectedGame || (c.games && c.games.includes(selectedGame));
-        return cpuMatch && gpuMatch && gameMatch;
-    });
+    const matches = (c: Computer) =>
+        (!game || c.games.includes(game)) && (!gpu || c.specs.gpu === gpu) && (!cpu || c.specs.cpu === cpu);
+    const filtering = !!(game || gpu || cpu);
+    const matching = computers.filter(matches);
+    const free = matching.filter(c => c.status === 'Available').length;
+    const selected = computers.find(c => c.id === selectedId) ?? null;
 
-    const clearFilters = () => {
-        setSelectedCpu(null);
-        setSelectedGpu(null);
-        setSelectedGame(null);
+    const suggested = suggestion?.computerIds.length ? suggestion.computerIds : null;
+
+    const showSuggestion = (s: Suggestion | null) => {
+        setSuggestion(s);
+        setSelectedId(null);
+        if (s) clear();
     };
 
+    const clear = () => { setGame(null); setGpu(''); setCpu(''); };
+
     return (
-        <div className="min-h-screen bg-[#020617] text-white flex transition-all duration-300 relative">
+        <div className="mx-auto max-w-[1400px] px-4 pb-16 sm:px-8">
+            <header className="flex items-center justify-between gap-4 py-5">
+                <p className="font-display text-lg font-bold">Galaxy Net</p>
+                <button type="button" onClick={loadData} className="flex min-h-[44px] items-center gap-2 text-sm text-haze hover:text-star">
+                    <span className="tabular-nums">{updated ? `${hhmm(updated)} itibarıyla` : 'Yükleniyor'}</span>
+                    <RefreshCw size={18} className={loading ? 'animate-spin' : ''} aria-hidden />
+                    <span className="sr-only">Yenile</span>
+                </button>
+            </header>
 
-            {/* Mobile Overlay */}
-            {isSidebarOpen && (
-                <div
-                    className="fixed inset-0 bg-black/50 z-30 lg:hidden"
-                    onClick={() => setIsSidebarOpen(false)}
-                />
-            )}
-
-            {/* Sidebar */}
-            <aside
-                className={`fixed top-0 left-0 h-screen bg-slate-900 border-r border-slate-800 z-40 transition-transform duration-300 w-80 shadow-2xl
-            ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}
-        `}
-            >
-                <div className="p-6 h-full overflow-y-auto">
-                    <div className="flex justify-between items-center mb-8 border-b border-slate-800 pb-4">
-                        <div className="flex items-center gap-2 text-brand-neon">
-                            <Filter size={20} />
-                            <h2 className="text-xl font-bold">Filtrele</h2>
-                        </div>
-                        <button width={24} onClick={() => setIsSidebarOpen(false)} className="text-slate-400 hover:text-white">
-                            <X />
-                        </button>
-                    </div>
-
-                    <div className="mb-6 flex justify-end">
-                        <button
-                            onClick={clearFilters}
-                            className="text-xs text-slate-400 hover:text-white flex items-center gap-1 bg-slate-800 px-3 py-1.5 rounded transition-colors"
-                        >
-                            <Eraser size={12} /> Temizle
-                        </button>
-                    </div>
-
-                    {/* GPU Filter */}
-                    <div className="mb-6">
-                        <h3 className="text-sm font-semibold text-slate-400 mb-3 flex items-center gap-2">
-                            <Monitor size={16} /> Ekran Kartı
-                        </h3>
-                        <div className="space-y-2">
-                            {uniqueGpus.map(gpu => (
-                                <label key={gpu} className="flex items-center gap-2 cursor-pointer hover:text-white text-slate-400 text-sm transition-colors group">
-                                    <div className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${selectedGpu === gpu ? 'bg-brand-neon border-brand-neon' : 'border-slate-600 group-hover:border-slate-400'}`}>
-                                        {selectedGpu === gpu && <div className="w-2 h-2 bg-white rounded-full" />}
-                                    </div>
-                                    <input
-                                        type="radio"
-                                        name="gpu"
-                                        checked={selectedGpu === gpu}
-                                        onClick={() => setSelectedGpu(selectedGpu === gpu ? null : gpu)}
-                                        readOnly
-                                        className="hidden"
-                                    />
-                                    {gpu}
-                                </label>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* CPU Filter */}
-                    <div className="mb-6">
-                        <h3 className="text-sm font-semibold text-slate-400 mb-3 flex items-center gap-2">
-                            <Cpu size={16} /> İşlemci
-                        </h3>
-                        <div className="space-y-2">
-                            {uniqueCpus.map(cpu => (
-                                <label key={cpu} className="flex items-center gap-2 cursor-pointer hover:text-white text-slate-400 text-sm transition-colors group">
-                                    <div className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${selectedCpu === cpu ? 'bg-brand-neon border-brand-neon' : 'border-slate-600 group-hover:border-slate-400'}`}>
-                                        {selectedCpu === cpu && <div className="w-2 h-2 bg-white rounded-full" />}
-                                    </div>
-                                    <input
-                                        type="radio"
-                                        name="cpu"
-                                        checked={selectedCpu === cpu}
-                                        onClick={() => setSelectedCpu(selectedCpu === cpu ? null : cpu)}
-                                        readOnly
-                                        className="hidden"
-                                    />
-                                    {cpu}
-                                </label>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Game Filter */}
-                    <div className='pb-10'>
-                        <h3 className="text-sm font-semibold text-slate-400 mb-3 flex items-center gap-2">
-                            <Gamepad2 size={16} /> Oyun
-                        </h3>
-                        <div className="space-y-2">
-                            {uniqueGames.map(game => (
-                                <label key={game} className="flex items-center gap-2 cursor-pointer hover:text-white text-slate-400 text-sm transition-colors group">
-                                    <div className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${selectedGame === game ? 'bg-brand-neon border-brand-neon' : 'border-slate-600 group-hover:border-slate-400'}`}>
-                                        {selectedGame === game && <div className="w-2 h-2 bg-white rounded-full" />}
-                                    </div>
-                                    <input
-                                        type="radio"
-                                        name="game"
-                                        checked={selectedGame === game}
-                                        onClick={() => setSelectedGame(selectedGame === game ? null : game)}
-                                        readOnly
-                                        className="hidden"
-                                    />
-                                    {game}
-                                </label>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </aside>
-
-            <div className="flex-1 p-6 w-full">
-                <header className="max-w-7xl mx-auto mb-10 border-b border-slate-800 pb-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-                    <div className="flex items-center gap-3 self-start sm:self-auto">
-                        <div className="bg-brand-neon p-2 rounded-lg shadow-[0_0_20px_rgba(59,130,246,0.5)]">
-                            <Gamepad2 className="text-white" size={32} />
-                        </div>
-                        <div>
-                            <h1 className="text-3xl font-black tracking-tight text-white">GALAXY <span className="text-brand-neon">NET</span></h1>
-                            <p className="text-slate-400 text-sm">Premium Gaming Experience</p>
-                        </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 w-full sm:w-auto">
-                        <button
-                            onClick={() => setIsSidebarOpen(true)}
-                            className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg transition-colors border border-slate-700 group"
-                        >
-                            <Filter size={20} className="text-slate-400 group-hover:text-brand-neon transition-colors" />
-                            <span>Filtrele</span>
-                        </button>
-
-                        <button
-                            onClick={loadData}
-                            className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-brand-neon px-4 py-2 rounded-lg transition-colors border border-slate-800"
-                        >
-                            <RefreshCw size={20} className={loading ? 'animate-spin' : ''} />
-                            <span>Yenile</span>
-                        </button>
-                    </div>
-                </header>
-
-                <main className="max-w-7xl mx-auto">
-                    <div className="mb-6 flex flex-wrap justify-between items-center gap-4">
-                        <div className="text-slate-400 text-sm">
-                            Toplam <span className="text-white font-bold">{filteredComputers.length}</span> bilgisayar bulundu.
-                        </div>
-
-                        {/* Active Filters Summary */}
-                        <div className="flex flex-wrap gap-2">
-                            {selectedCpu && <span className="text-xs bg-slate-800 px-2 py-1 rounded text-slate-300 border border-slate-700">CPU: {selectedCpu}</span>}
-                            {selectedGpu && <span className="text-xs bg-slate-800 px-2 py-1 rounded text-slate-300 border border-slate-700">GPU: {selectedGpu}</span>}
-                            {selectedGame && <span className="text-xs bg-slate-800 px-2 py-1 rounded text-slate-300 border border-slate-700">Oyun: {selectedGame}</span>}
-                            {(selectedCpu || selectedGpu || selectedGame) && (
-                                <button onClick={clearFilters} className="text-xs text-red-400 hover:text-red-300 ml-2">Temizle</button>
-                            )}
-                        </div>
-                    </div>
-
-                    {filteredComputers.length === 0 ? (
-                        <div className="text-center py-20 bg-slate-900/50 rounded-xl border border-dashed border-slate-800">
-                            <p className="text-slate-500 text-lg">Bu kriterlere uygun bilgisayar bulunamadı.</p>
-                            <button onClick={clearFilters} className="mt-4 text-brand-neon hover:underline">Filtreleri Temizle</button>
-                        </div>
-                    ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
-                            {filteredComputers.map(c => (
-                                <ComputerCard
-                                    key={c.id}
-                                    computer={c}
-                                    onReserveClick={setSelectedComputer}
-                                />
-                            ))}
-                        </div>
-                    )}
-                </main>
+            <div className="pb-8 pt-6 sm:pt-10">
+                <h1 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-bold leading-[1.1] [text-wrap:balance]" aria-live="polite">
+                    {computers.length === 0
+                        ? failed ? 'Salona ulaşılamıyor' : 'Salona bakılıyor'
+                        : free > 0 ? <>{game ? `${game} için` : filtering ? 'Seçimine uyan' : 'Şu an'} <span className="whitespace-nowrap text-lamp">{free} masa</span> boş</> : filtering ? 'Bu seçimle boş masa yok' : 'Şu an boş masa yok'}
+                </h1>
+                <p className="mt-4 max-w-[70ch] text-lg text-haze">Işığı yanan masalar seni bekliyor. Birini seç, saatini ayır, geldiğinde yerin hazır olsun.</p>
             </div>
 
-            {selectedComputer && (
-                <ReservationModal
-                    computerId={selectedComputer.id}
-                    computerName={selectedComputer.name}
-                    onClose={() => setSelectedComputer(null)}
-                    onSuccess={loadData}
-                />
+            {failed && (
+                <div role="alert" className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-flare px-5 py-4">
+                    <p>{computers.length ? 'Masa durumları güncellenemedi, son bilinen hâli görüyorsun.' : 'Masa bilgileri alınamadı. Sunucu kapalı olabilir.'}</p>
+                    <button type="button" className="chip" onClick={loadData}>Yeniden dene</button>
+                </div>
             )}
+
+            {computers.length > 0 && <SeatAdvisor suggestion={suggestion} onSuggest={showSuggestion} />}
+
+            {computers.length > 0 && (
+                <div className="mb-8">
+                    <h2 className="mb-3 font-semibold">Ne oynayacaksın?</h2>
+                    <div className="-mx-4 flex gap-2 no-scrollbar overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+                        {games.map(g => (
+                            <button key={g} type="button" className="chip" aria-pressed={game === g} onClick={() => { setSuggestion(null); setGame(game === g ? null : g); }}>{g}</button>
+                        ))}
+                    </div>
+                    <div className="mt-3 flex flex-wrap items-center gap-3">
+                        <select aria-label="Ekran kartı" className="field w-auto max-w-full text-sm" value={gpu} onChange={e => { setSuggestion(null); setGpu(e.target.value); }}>
+                            <option value="">Tüm ekran kartları</option>
+                            {gpus.map(x => <option key={x}>{x}</option>)}
+                        </select>
+                        <select aria-label="İşlemci" className="field w-auto max-w-full text-sm" value={cpu} onChange={e => { setSuggestion(null); setCpu(e.target.value); }}>
+                            <option value="">Tüm işlemciler</option>
+                            {cpus.map(x => <option key={x}>{x}</option>)}
+                        </select>
+                        {filtering && <button type="button" onClick={clear} className="min-h-[44px] px-2 text-sm font-medium underline underline-offset-4">Seçimi temizle</button>}
+                    </div>
+                </div>
+            )}
+
+            <div className="grid items-start gap-8 lg:grid-cols-[1fr_380px]">
+                <main className="rounded-2xl bg-room p-5 sm:p-9">
+                    {computers.length > 0 ? (
+                        <SeatMap computers={computers} matches={c => matches(c) && (!suggested || suggested.includes(c.id))} selectedId={selectedId} onSelect={setSelectedId} />
+                    ) : (
+                        <div className={`grid grid-cols-3 gap-6 sm:grid-cols-4 xl:grid-cols-5 ${failed ? '' : 'animate-pulse'}`} aria-hidden>
+                            {Array.from({ length: 20 }, (_, i) => <div key={i} className="aspect-[16/11] rounded-lg bg-desk" />)}
+                        </div>
+                    )}
+                    <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5 text-sm text-haze">
+                        {LEGEND.map(([label, cls]) => (
+                            <li key={label} className="flex items-center gap-2"><span className={`h-3.5 w-5 rounded-sm border-2 ${cls}`} aria-hidden />{label}</li>
+                        ))}
+                    </ul>
+                </main>
+
+                {selected ? (
+                    <>
+                        <div className="fixed inset-0 z-10 bg-night/80 lg:hidden" onClick={() => setSelectedId(null)} aria-hidden />
+                        <aside className="fixed inset-x-0 bottom-0 z-20 max-h-[90dvh] overflow-y-auto rounded-t-2xl bg-room lg:sticky lg:top-6 lg:z-auto lg:max-h-[calc(100dvh-3rem)] lg:rounded-2xl">
+                            <DeskPanel key={`${selected.id}-${suggestion?.hours ?? ''}`} computer={selected} initialHours={suggestion?.hours} onClose={() => setSelectedId(null)} onReserved={loadData} />
+                        </aside>
+                    </>
+                ) : (
+                    <aside className="hidden rounded-2xl border-2 border-dashed border-line p-8 text-haze lg:block">
+                        <p className="font-display text-lg font-semibold text-star">Masanı seç</p>
+                        <p className="mt-2">Donanımı, yüklü oyunlar ve rezervasyon saatleri burada açılır. Dolu masaları da ileri bir saat için ayırabilirsin.</p>
+                    </aside>
+                )}
+            </div>
         </div>
     );
 }

@@ -12,6 +12,7 @@ namespace İnternetKafeOtomasyonu.Forms
         public OturumBaslatForm()
         {
             InitializeComponent();
+            radioGroupSecenek.SelectedIndex = 0; // Default to "Süresiz" so there is always a selection
         }
 
         public void SetMaxDuration(int maxMinutes)

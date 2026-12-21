@@ -1,27 +1,52 @@
+@import '@fontsource-variable/unbounded';
+@import '@fontsource-variable/figtree';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-    background-color: #020617;
-    color: #f8fafc;
-    font-family: 'Inter', sans-serif;
+@layer base {
+    html { color-scheme: dark; }
+    body { @apply bg-night text-star font-sans antialiased; }
+    :focus-visible { outline: 2px solid #f3efff; outline-offset: 3px; }
+    ::selection { background: #ffd166; color: #1a1433; }
 }
 
-/* Scrollbar customization */
-::-webkit-scrollbar {
-    width: 8px;
+@layer components {
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .field {
+        @apply w-full min-h-[44px] rounded-lg border border-line bg-desk px-3 text-star placeholder:text-haze/70;
+    }
+    .chip {
+        @apply min-h-[40px] shrink-0 rounded-full border border-line px-4 text-sm font-medium text-haze transition-colors hover:border-haze hover:text-star;
+    }
+    .chip[aria-pressed='true'], .chip[aria-checked='true'] {
+        @apply border-star bg-star text-night;
+    }
+
+    /* A desk is a monitor: free desks are switched on, the rest are dark. */
+    .screen {
+        @apply relative flex aspect-[16/11] w-full flex-col items-center justify-center rounded-lg border-2 border-line bg-desk text-haze transition-[transform,box-shadow,background-color] duration-200;
+    }
+    .screen::after {
+        content: '';
+        @apply absolute left-1/2 top-full h-2 w-1/4 -translate-x-1/2 bg-line;
+    }
+    .seat[data-state='free'] .screen {
+        @apply border-lamp bg-lamp text-night;
+        box-shadow: 0 10px 34px -8px rgb(255 209 102 / 0.45);
+    }
+    .seat[data-state='reserved'] .screen {
+        @apply border-flare text-flare;
+    }
+    .seat[data-state='off'] .screen {
+        @apply border-dashed bg-transparent;
+    }
+    .seat:hover .screen { transform: translateY(-3px); }
+    .seat[aria-pressed='true'] .screen { box-shadow: 0 0 0 3px #1a1433, 0 0 0 6px #f3efff; }
 }
 
-::-webkit-scrollbar-track {
-    background: #0f172a;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #334155;
-    border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #475569;
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
 }

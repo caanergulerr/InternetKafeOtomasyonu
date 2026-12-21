@@ -79,7 +79,9 @@ namespace İnternetKafeOtomasyonu.Forms
             if (_session == null) return;
 
             // Time Calculation
-            var duration = DateTime.Now - _session.StartTime;
+            // A timed session is not charged past its planned end
+            var end = _session.EndTime < DateTime.Now ? _session.EndTime.Value : DateTime.Now;
+            var duration = end - _session.StartTime;
             lblDuration.Text = $"Süre: {duration.Hours}sa {duration.Minutes}dk {duration.Seconds}sn";
 
             // Cost Calculation
@@ -101,6 +103,13 @@ namespace İnternetKafeOtomasyonu.Forms
 
             if (selectedProduct == null) return;
 
+            _context.Entry(selectedProduct).Reload(); // Use the current stock, not the cached one
+            if (selectedProduct.StockQuantity <= 0)
+            {
+                XtraMessageBox.Show($"{selectedProduct.Name} stokta kalmadı.", "Stok Yok", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             var order = new Order
             {
                 SessionId = _sessionId,
@@ -111,6 +120,7 @@ namespace İnternetKafeOtomasyonu.Forms
             };
 
             _context.Orders.Add(order);
+            selectedProduct.StockQuantity -= order.Quantity; // Saved together with the order
             _context.SaveChanges();
             LoadOrders();
             UpdateCalculations();

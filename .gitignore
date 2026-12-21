@@ -1,0 +1,11 @@
+# Build output and tools
+bin/
+obj/
+.vs/
+node_modules/
+*.user
+Galaxy.Web/dist/
+
+# Installer build output (the setup file is larger than GitHub allows)
+Kurulum/yayin/
+Kurulum/cikti/

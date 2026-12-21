@@ -23,7 +23,7 @@ namespace Galaxy.API.Controllers
             // This assumes that if a customer arrived, 'IsActive' would have been set to false by the 'Start Reservation' action in Desktop App.
             var now = DateTime.UtcNow;
             var abandonedReservations = await _context.Reservations
-                .Where(r => r.IsActive && r.StartTime < now.AddMinutes(-5))
+                .Where(r => r.IsActive && r.StartTime < now.AddMinutes(-30))
                 .ToListAsync();
 
             if (abandonedReservations.Any())

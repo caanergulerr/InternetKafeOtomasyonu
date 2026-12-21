@@ -17,21 +17,34 @@ namespace İnternetKafeOtomasyonu
     {
         private AppDbContext _context;
         private ContextMenuStrip _contextMenuComputer;
+        private System.Windows.Forms.Timer _refreshTimer;
+        private readonly DevExpress.XtraBars.Alerter.AlertControl _alerts = new() { AutoFormDelay = 15000 };
+        private int _openSessionId = -1; // Session shown in the detail dialog; not auto-closed meanwhile
 
         public Form1()
         {
             InitializeComponent();
 
+            AddAiButtons();
 
             _context = new AppDbContext();
-            
-            InitializeContextMenu();
 
-            LoadComputers();
+            InitializeContextMenu();
 
             // Load Games for Filter
             LoadGameFilter();
             LoadComputers();
+
+            // Auto-refresh computers every 5 seconds so web reservations reflect automatically
+            _refreshTimer = new System.Windows.Forms.Timer();
+            _refreshTimer.Interval = 5000;
+            _refreshTimer.Tick += (s, e) =>
+            {
+                CloseExpiredSessions();
+                string currentFilter = barEditItemGameFilter.EditValue?.ToString();
+                LoadComputers(currentFilter);
+            };
+            _refreshTimer.Start();
 
             // Subscribe to DoubleClick event
             galleryControl1.DoubleClick += GalleryControl1_DoubleClick;
@@ -39,12 +52,40 @@ namespace İnternetKafeOtomasyonu
             galleryControl1.MouseUp += GalleryControl1_MouseUp;
         }
 
+        private void AddAiButtons()
+        {
+            ribbonPageGroup1.Text = "Yönetim";
+            var group = new RibbonPageGroup("Yapay Zeka");
+            void Add(string caption, string svg, Func<Form> create)
+            {
+                var item = new DevExpress.XtraBars.BarButtonItem { Caption = caption, RibbonStyle = RibbonItemStyles.Large };
+                using (var stream = new System.IO.MemoryStream(Encoding.UTF8.GetBytes(svg)))
+                    item.ImageOptions.SvgImage = DevExpress.Utils.Svg.SvgImage.FromStream(stream);
+                item.ItemAppearance.Normal.Font = barButtonItem1.ItemAppearance.Normal.Font;
+                item.ItemAppearance.Normal.Options.UseFont = true;
+                item.ItemClick += (s, e) =>
+                {
+                    using var form = create();
+                    form.ShowDialog(this);
+                };
+                ribbonControl1.Items.Add(item);
+                group.ItemLinks.Add(item);
+            }
+            Add("Dijital Asistan",
+                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='#5c4aa8' d='M4 4h24v18H15l-7 6v-6H4z'/><path fill='#ffffff' d='M9 10h14v2H9zM9 15h9v2H9z'/></svg>",
+                () => new AssistantForm());
+            Add("Yönetici Raporu",
+                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='#5c4aa8' d='M6 2h14l6 6v22H6z'/><path fill='#ffffff' d='M10 18h3v8h-3zM15 14h3v12h-3zM20 20h2v6h-2z'/></svg>",
+                () => new ManagerReportForm());
+            ribbonPage1.Groups.Add(group);
+        }
+
         private void InitializeContextMenu()
         {
             _contextMenuComputer = new ContextMenuStrip();
             var itemShutdown = new ToolStripMenuItem("Bilgisayarı Kapat");
             itemShutdown.Click += ItemShutdown_Click;
-            
+
             var itemTurnOn = new ToolStripMenuItem("Bilgisayarı Aç");
             itemTurnOn.Click += ItemTurnOn_Click;
 
@@ -54,7 +95,7 @@ namespace İnternetKafeOtomasyonu
             _contextMenuComputer.Items.Add(itemShutdown);
             _contextMenuComputer.Items.Add(itemTurnOn);
             _contextMenuComputer.Items.Add(new ToolStripSeparator());
-            
+
             var itemStartRes = new ToolStripMenuItem("Rezervasyon Başlat (Müşteri Geldi)");
             itemStartRes.Click += ItemStartReservation_Click;
             _contextMenuComputer.Items.Add(itemStartRes);
@@ -91,16 +132,17 @@ namespace İnternetKafeOtomasyonu
         private void ItemShutdown_Click(object sender, EventArgs e)
         {
             if (_selectedComputerIdForMenu == -1) return;
+            _context.ChangeTracker.Clear(); // Read current data, not cached entities
             var pc = _context.Computers.Find(_selectedComputerIdForMenu);
             if (pc != null)
             {
                 // Can only shutdown if not occupied or force shutdown
-                if (pc.Status == ComputerStatus.Occupied)
+                if (HasActiveSession(pc.Id))
                 {
                     if (MessageBox.Show("Bu bilgisayarda açık oturum var! Yine de kapatmak istiyor musunuz?", "Uyarı", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
                         return;
                 }
-                
+
                 pc.Status = ComputerStatus.Off;
                 _context.SaveChanges();
                 LoadComputers();
@@ -111,6 +153,7 @@ namespace İnternetKafeOtomasyonu
         private void ItemTurnOn_Click(object sender, EventArgs e)
         {
             if (_selectedComputerIdForMenu == -1) return;
+            _context.ChangeTracker.Clear(); // Read current data, not cached entities
             var pc = _context.Computers.Find(_selectedComputerIdForMenu);
             if (pc != null)
             {
@@ -123,18 +166,19 @@ namespace İnternetKafeOtomasyonu
         private async void ItemRestart_Click(object sender, EventArgs e)
         {
             if (_selectedComputerIdForMenu == -1) return;
-            var pc = _context.Computers.Find(_selectedComputerIdForMenu);
+            using var db = new AppDbContext(); // Own context: other actions may run during the delay
+            var pc = db.Computers.Find(_selectedComputerIdForMenu);
             if (pc != null)
             {
                 pc.Status = ComputerStatus.Off;
-                _context.SaveChanges();
+                db.SaveChanges();
                 LoadComputers();
-                
+
                 // Simulate restart delay
                 await Task.Delay(2000);
 
                 pc.Status = ComputerStatus.Available;
-                _context.SaveChanges();
+                db.SaveChanges();
                 LoadComputers();
             }
         }
@@ -160,8 +204,14 @@ namespace İnternetKafeOtomasyonu
             var group = new GalleryItemGroup { Caption = "Bilgisayarlar", CaptionAlignment = DevExpress.XtraBars.Ribbon.GalleryItemGroupCaptionAlignment.Stretch };
             galleryControl1.Gallery.Groups.Add(group);
 
+            // Use a separate read-only context: the refresh timer also runs while dialogs are open,
+            // so it must not touch entities that are being edited through _context.
+            using var db = new AppDbContext();
+            var occupiedIds = db.Sessions.Where(s => s.IsActive).Select(s => s.ComputerId).ToHashSet();
+
             // Filter Logic
-            var query = _context.Computers
+            var query = db.Computers
+                .AsNoTracking()
                 .Include(c => c.ComputerGames)
                 .ThenInclude(cg => cg.Game)
                 .Include(c => c.Reservations)
@@ -183,9 +233,6 @@ namespace İnternetKafeOtomasyonu
                 // 2. Is there an active Reservation NOW? -> Reserved
                 // 3. Else -> Check manual status (Off/Maintenance) or Available
 
-                // Note: We need to trust the session table or computer.Status for Occupied/Off/Maintenance.
-                // But for Reserved, we check the time.
-                
                 // Check for active reservation (NOW)
                 var activeReservation = computer.Reservations
                     .FirstOrDefault(r => r.IsActive && now >= r.StartTime && now < r.EndTime);
@@ -196,9 +243,13 @@ namespace İnternetKafeOtomasyonu
                     .OrderBy(r => r.StartTime)
                     .FirstOrDefault();
 
-                if (computer.Status != ComputerStatus.Off && computer.Status != ComputerStatus.Maintenance && computer.Status != ComputerStatus.Occupied)
+                if (computer.Status != ComputerStatus.Off && computer.Status != ComputerStatus.Maintenance)
                 {
-                    if (activeReservation != null)
+                    if (occupiedIds.Contains(computer.Id))
+                    {
+                        computer.Status = ComputerStatus.Occupied;
+                    }
+                    else if (activeReservation != null)
                     {
                         computer.Status = ComputerStatus.Reserved;
                     }
@@ -206,7 +257,7 @@ namespace İnternetKafeOtomasyonu
                     {
                         computer.Status = ComputerStatus.Reserved;
                         // Treat upcoming as the primary reservation to show
-                        activeReservation = upcomingReservation; 
+                        activeReservation = upcomingReservation;
                     }
                     else
                     {
@@ -216,31 +267,31 @@ namespace İnternetKafeOtomasyonu
 
                 var item = new GalleryItem();
                 item.Caption = computer.Name;
-                
-                string statusText = computer.Status == ComputerStatus.Available ? "Müsait" : 
+
+                string statusText = computer.Status == ComputerStatus.Available ? "Müsait" :
                                    computer.Status == ComputerStatus.Occupied ? "Dolu" :
-                                   computer.Status == ComputerStatus.Off ? "KAPALI" : 
+                                   computer.Status == ComputerStatus.Off ? "KAPALI" :
                                    computer.Status == ComputerStatus.Reserved ? "REZERVE" : "Bakımda";
-                
+
                 item.Description = statusText;
 
                 // Fixed Height Description Logic (3 Lines max)
                 if (activeReservation != null && computer.Status == ComputerStatus.Reserved)
                 {
-                     var start = activeReservation.StartTime.ToLocalTime();
-                     var end = activeReservation.EndTime.ToLocalTime();
-                     // Line 1: Status, Line 2: Name, Line 3: Time
-                     item.Description = $"{statusText}\n{activeReservation.CustomerName}\n{start:HH:mm} - {end:HH:mm}";
+                    var start = DateTime.SpecifyKind(activeReservation.StartTime, DateTimeKind.Utc).ToLocalTime();
+                    var end = DateTime.SpecifyKind(activeReservation.EndTime, DateTimeKind.Utc).ToLocalTime();
+                    // Line 1: Status, Line 2: Name, Line 3: Time
+                    item.Description = $"{statusText}\n{activeReservation.CustomerName}\n{start:HH:mm} - {end:HH:mm}";
                 }
-                else 
+                else
                 {
-                     // Padding to maintain alignment
-                     item.Description = $"{statusText}\n\n"; 
+                    // Padding to maintain alignment
+                    item.Description = $"{statusText}\n\n";
                 }
 
                 item.ImageOptions.Image = CreateStatusImage(computer.Status);
                 item.Tag = computer.Id;
-                
+
                 group.Items.Add(item);
             }
         }
@@ -278,7 +329,7 @@ namespace İnternetKafeOtomasyonu
                     case ComputerStatus.Maintenance: statusColor = Color.Orange; break;
                     case ComputerStatus.Reserved: statusColor = Color.Yellow; break;
                 }
-                
+
                 Rectangle contentRect = new Rectangle(15, 15, size - 30, size - 50);
                 g.FillRectangle(new SolidBrush(statusColor), contentRect);
 
@@ -288,7 +339,7 @@ namespace İnternetKafeOtomasyonu
 
                 // Text
                 StringAlignment align = StringAlignment.Center;
-                g.DrawString("PC", new Font("Segoe UI", 24, FontStyle.Bold), Brushes.White, 
+                g.DrawString("PC", new Font("Segoe UI", 24, FontStyle.Bold), Brushes.White,
                     new RectangleF(0, 30, size, size), new StringFormat { Alignment = align });
             }
             return bmp;
@@ -310,28 +361,39 @@ namespace İnternetKafeOtomasyonu
             }
         }
 
+        private bool HasActiveSession(int computerId) =>
+            _context.Sessions.Any(s => s.ComputerId == computerId && s.IsActive);
+
         private void HandleComputerInteraction(int computerId)
         {
-            var computer = _context.Computers.FirstOrDefault(c => c.Id == computerId);
+            _context.ChangeTracker.Clear(); // Read current data, not cached entities
+            var computer = _context.Computers
+                .Include(c => c.Reservations)
+                .FirstOrDefault(c => c.Id == computerId);
             if (computer == null) return;
 
-            if (computer.Status == ComputerStatus.Available || computer.Status == ComputerStatus.Reserved)
+            var nowUtc = DateTime.UtcNow;
+            var hasActiveOrUpcomingRes = computer.Reservations.Any(r => r.IsActive && r.EndTime > nowUtc && r.StartTime < nowUtc.AddHours(24));
+            bool isUsable = computer.Status != ComputerStatus.Off && computer.Status != ComputerStatus.Maintenance;
+
+            if (!HasActiveSession(computer.Id) && (isUsable || hasActiveOrUpcomingRes))
             {
-                var now = DateTime.Now;
-                // Check for ANY upcoming reservation today to warn Admin
+                // Check for ANY upcoming reservation within 24h to warn Admin
                 var upcomingReservation = computer.Reservations
-                    .Where(r => r.IsActive && r.StartTime > now && r.StartTime.Date == now.Date)
+                    .Where(r => r.IsActive && r.StartTime > nowUtc && r.StartTime < nowUtc.AddHours(24))
                     .OrderBy(r => r.StartTime)
                     .FirstOrDefault();
 
                 var currentReservation = computer.Reservations
-                    .FirstOrDefault(r => r.IsActive && now >= r.StartTime && now < r.EndTime);
+                    .FirstOrDefault(r => r.IsActive && nowUtc >= r.StartTime && nowUtc < r.EndTime);
 
                 // Warning if currently reserved
                 if (currentReservation != null)
                 {
-                    string timeInfo = $" ({currentReservation.StartTime:HH:mm} - {currentReservation.EndTime:HH:mm})";
-                        
+                    var localStart = DateTime.SpecifyKind(currentReservation.StartTime, DateTimeKind.Utc).ToLocalTime();
+                    var localEnd = DateTime.SpecifyKind(currentReservation.EndTime, DateTimeKind.Utc).ToLocalTime();
+                    string timeInfo = $" ({localStart:HH:mm} - {localEnd:HH:mm})";
+
                     if (MessageBox.Show($"Bu masa şu an {currentReservation.CustomerName} adına{timeInfo} rezerve edilmiş. Oturumu yine de başlatmak istiyor musunuz?", "Aktif Rezervasyon", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
                     {
                         return;
@@ -340,17 +402,13 @@ namespace İnternetKafeOtomasyonu
                 if (upcomingReservation != null)
                 {
                     // Check time until reservation
-                    double minutesUntil = (upcomingReservation.StartTime - now).TotalMinutes;
-                    if (minutesUntil < 0) minutesUntil = 0; // Should be handled by 'active rule' but safe guard
+                    double minutesUntil = (upcomingReservation.StartTime - nowUtc).TotalMinutes;
+                    if (minutesUntil < 0) minutesUntil = 0;
 
-                    // If less than 120 minutes (2 hours), restrict session
-                    // Actually, restrict to whatever time remains
-                    // User said: "süresiz oturum ve 2 saatten fazla süreli oturum açtırmamamız gerekiyor"
-                    // If minutesUntil is e.g. 120, max session is 120.
-                    
                     int maxDuration = (int)minutesUntil;
-                    
-                     if (MessageBox.Show($"Bu masa saat {upcomingReservation.StartTime:HH:mm} itibariyle rezervedir ({maxDuration} dk kaldı). Oturum açmak istiyor musunuz?", "Gelecek Rezervasyon", MessageBoxButtons.YesNo, MessageBoxIcon.Information) != DialogResult.Yes)
+                    var localStart = DateTime.SpecifyKind(upcomingReservation.StartTime, DateTimeKind.Utc).ToLocalTime();
+
+                    if (MessageBox.Show($"Bu masa saat {localStart:HH:mm} itibariyle rezervedir ({maxDuration} dk kaldı). Oturum açmak istiyor musunuz?", "Gelecek Rezervasyon", MessageBoxButtons.YesNo, MessageBoxIcon.Information) != DialogResult.Yes)
                     {
                         return;
                     }
@@ -365,7 +423,7 @@ namespace İnternetKafeOtomasyonu
                     }
                     return;
                 }
-                
+
                 // Normal Open
                 using (var frm = new OturumBaslatForm())
                 {
@@ -381,67 +439,105 @@ namespace İnternetKafeOtomasyonu
                 var session = _context.Sessions.FirstOrDefault(s => s.ComputerId == computer.Id && s.IsActive);
                 if (session == null) return;
 
-                using (var frm = new MasaDetayForm(session.Id))
+                _openSessionId = session.Id;
+                try
                 {
-                    if (frm.ShowDialog() == DialogResult.OK)
+                    using (var frm = new MasaDetayForm(session.Id))
                     {
-                        // Close Session Logic
-                        computer.Status = ComputerStatus.Available;
-                        
-                        session.EndTime = DateTime.Now;
-                        session.IsActive = false;
-                        
-                        // Recalculate Final PC Cost
-                        double durationMinutes = (session.EndTime.Value - session.StartTime).TotalMinutes;
-                        decimal computerCost = (decimal)(durationMinutes * (double)session.BasePrice / 60.0);
-                        
-                        // Add Orders Cost
-                        decimal ordersCost = _context.Orders.Where(o => o.SessionId == session.Id).Sum(o => o.TotalPrice);
-                        
-                        session.TotalPrice = computerCost + ordersCost;
-                        
-                        _context.SaveChanges();
-                        
-                        MessageBox.Show($"Oturum Kapatıldı.\nToplam Tutar: {session.TotalPrice:C2}", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        LoadComputers();
+                        if (frm.ShowDialog() == DialogResult.OK)
+                        {
+                            computer.Status = ComputerStatus.Available;
+                            FinishSession(_context, session);
+                            _context.SaveChanges();
+
+                            MessageBox.Show($"Oturum Kapatıldı.\nToplam Tutar: {session.TotalPrice:C2}", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            LoadComputers();
+                        }
                     }
                 }
+                finally
+                {
+                    _openSessionId = -1;
+                }
             }
+        }
+
+        // Ends the session now, or at its planned end if that has already passed, and calculates the price.
+        private static void FinishSession(AppDbContext db, Session session)
+        {
+            var now = DateTime.Now;
+            if (session.EndTime == null || session.EndTime > now) session.EndTime = now;
+            session.IsActive = false;
+
+            double durationMinutes = (session.EndTime.Value - session.StartTime).TotalMinutes;
+            decimal computerCost = (decimal)(durationMinutes * (double)session.BasePrice / 60.0);
+            decimal ordersCost = db.Orders.Where(o => o.SessionId == session.Id).Sum(o => o.TotalPrice);
+            session.TotalPrice = computerCost + ordersCost;
+        }
+
+        private void CloseExpiredSessions()
+        {
+            using var db = new AppDbContext();
+            var now = DateTime.Now;
+            var expired = db.Sessions
+                .Include(s => s.Computer)
+                .Where(s => s.IsActive && s.EndTime != null && s.EndTime <= now && s.Id != _openSessionId)
+                .ToList();
+            if (expired.Count == 0) return;
+
+            foreach (var session in expired)
+            {
+                FinishSession(db, session);
+                if (session.Computer.Status == ComputerStatus.Occupied)
+                    session.Computer.Status = ComputerStatus.Available;
+            }
+            db.SaveChanges();
+
+            // Non-blocking notice so the payment is not missed
+            _alerts.Show(this, "Süresi dolan oturum kapatıldı",
+                string.Join("\n", expired.Select(s => $"{s.Computer.Name}: {s.TotalPrice:C2}")));
         }
 
         private void StartSession(Computer computer, bool isLimited, int durationMinutes)
         {
 
 
-             computer.Status = ComputerStatus.Occupied;
-                        
-             var session = new Session
-             {
-                 ComputerId = computer.Id,
-                 StartTime = DateTime.Now,
-                 IsActive = true,
-                 BasePrice = GetHourlyRate()
-             };
+            computer.Status = ComputerStatus.Occupied;
 
-             if (isLimited && durationMinutes > 0)
-             {
-                 session.EndTime = session.StartTime.AddMinutes(durationMinutes);
-             }
+            var session = new Session
+            {
+                ComputerId = computer.Id,
+                StartTime = DateTime.Now,
+                IsActive = true,
+                BasePrice = GetHourlyRate()
+            };
 
-             _context.Sessions.Add(session);
-             _context.SaveChanges();
-             LoadComputers();
+            if (isLimited && durationMinutes > 0)
+            {
+                session.EndTime = session.StartTime.AddMinutes(durationMinutes);
+            }
+
+            _context.Sessions.Add(session);
+            _context.SaveChanges();
+            LoadComputers();
         }
 
         private void ItemStartReservation_Click(object sender, EventArgs e)
         {
             if (_selectedComputerIdForMenu == -1) return;
-             var pc = _context.Computers
-                .Include(c => c.Reservations)
-                .FirstOrDefault(c => c.Id == _selectedComputerIdForMenu);
+            _context.ChangeTracker.Clear(); // Read current data, not cached entities
+            var pc = _context.Computers
+               .Include(c => c.Reservations)
+               .FirstOrDefault(c => c.Id == _selectedComputerIdForMenu);
 
             if (pc != null)
             {
+                if (HasActiveSession(pc.Id))
+                {
+                    MessageBox.Show("Bu masada zaten açık bir oturum var.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 var now = DateTime.UtcNow;
                 // Find active or immediate upcoming reservation
                 var res = pc.Reservations
@@ -451,21 +547,21 @@ namespace İnternetKafeOtomasyonu
 
                 if (res != null)
                 {
-                     // Calculate duration
-                     int duration = (int)(res.EndTime - res.StartTime).TotalMinutes;
-                     if (duration < 30) duration = 30; // Min 30 mins
+                    // Calculate duration
+                    int duration = (int)(res.EndTime - res.StartTime).TotalMinutes;
+                    if (duration < 30) duration = 30; // Min 30 mins
 
-                     if (MessageBox.Show($"'{res.CustomerName}' için rezervasyonu başlatmak istiyor musunuz?\nSüre: {duration} dk", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                     {
-                         // Start Timed Session
-                         StartSession(pc, true, duration);
-                         
-                         // Mark reservation as completed (inactive) so it doesn't show as reserved anymore
-                         res.IsActive = false;
-                         _context.SaveChanges();
-                         
-                         MessageBox.Show("Rezervasyon başlatıldı, oturum açıldı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                     }
+                    if (MessageBox.Show($"'{res.CustomerName}' için rezervasyonu başlatmak istiyor musunuz?\nSüre: {duration} dk", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    {
+                        // Start Timed Session
+                        StartSession(pc, true, duration);
+
+                        // Mark reservation as completed (inactive) so it doesn't show as reserved anymore
+                        res.IsActive = false;
+                        _context.SaveChanges();
+
+                        MessageBox.Show("Rezervasyon başlatıldı, oturum açıldı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
                 }
                 else
                 {
@@ -483,7 +579,7 @@ namespace İnternetKafeOtomasyonu
 
         private void barButtonItem6_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-             using (var frm = new InventoryForm())
+            using (var frm = new InventoryForm())
             {
                 frm.ShowDialog();
             }
@@ -546,6 +642,7 @@ namespace İnternetKafeOtomasyonu
         private void ItemCancelReservation_Click(object sender, EventArgs e)
         {
             if (_selectedComputerIdForMenu == -1) return;
+            _context.ChangeTracker.Clear(); // Read current data, not cached entities
             var pc = _context.Computers
                 .Include(c => c.Reservations)
                 .FirstOrDefault(c => c.Id == _selectedComputerIdForMenu);
@@ -571,6 +668,11 @@ namespace İnternetKafeOtomasyonu
                     MessageBox.Show("Bu bilgisayarda aktif bir rezervasyon bulunamadı.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
