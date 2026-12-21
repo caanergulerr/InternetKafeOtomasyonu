@@ -19,13 +19,10 @@ namespace İnternetKafeOtomasyonu.Forms
             this.txtName = new DevExpress.XtraEditors.TextEdit();
             this.lblPhone = new DevExpress.XtraEditors.LabelControl();
             this.txtPhone = new DevExpress.XtraEditors.TextEdit();
-            this.lblBalance = new DevExpress.XtraEditors.LabelControl();
-            this.numBalance = new DevExpress.XtraEditors.SpinEdit();
             this.btnKaydet = new DevExpress.XtraEditors.SimpleButton();
             this.btnIptal = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)(this.txtName.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPhone.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numBalance.Properties)).BeginInit();
             this.SuspendLayout();
 
             // 
@@ -61,32 +58,10 @@ namespace İnternetKafeOtomasyonu.Forms
             this.txtPhone.Name = "txtPhone";
             this.txtPhone.Size = new System.Drawing.Size(200, 22);
             this.txtPhone.TabIndex = 3;
-
-            // 
-            // lblBalance
-            // 
-            this.lblBalance.Location = new System.Drawing.Point(30, 110);
-            this.lblBalance.Name = "lblBalance";
-            this.lblBalance.Size = new System.Drawing.Size(39, 16);
-            this.lblBalance.TabIndex = 4;
-            this.lblBalance.Text = "Bakiye";
-
-            // 
-            // numBalance
-            // 
-            this.numBalance.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
-            this.numBalance.Location = new System.Drawing.Point(100, 107);
-            this.numBalance.Name = "numBalance";
-            this.numBalance.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.numBalance.Properties.Mask.EditMask = "c2";
-            this.numBalance.Size = new System.Drawing.Size(200, 24);
-            this.numBalance.TabIndex = 5;
-
             // 
             // btnKaydet
             // 
-            this.btnKaydet.Location = new System.Drawing.Point(100, 150);
+            this.btnKaydet.Location = new System.Drawing.Point(100, 110);
             this.btnKaydet.Name = "btnKaydet";
             this.btnKaydet.Size = new System.Drawing.Size(90, 30);
             this.btnKaydet.TabIndex = 6;
@@ -97,7 +72,7 @@ namespace İnternetKafeOtomasyonu.Forms
             // btnIptal
             // 
             this.btnIptal.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnIptal.Location = new System.Drawing.Point(210, 150);
+            this.btnIptal.Location = new System.Drawing.Point(210, 110);
             this.btnIptal.Name = "btnIptal";
             this.btnIptal.Size = new System.Drawing.Size(90, 30);
             this.btnIptal.TabIndex = 7;
@@ -110,11 +85,9 @@ namespace İnternetKafeOtomasyonu.Forms
             this.CancelButton = this.btnIptal;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(350, 210);
+            this.ClientSize = new System.Drawing.Size(350, 170);
             this.Controls.Add(this.btnIptal);
             this.Controls.Add(this.btnKaydet);
-            this.Controls.Add(this.numBalance);
-            this.Controls.Add(this.lblBalance);
             this.Controls.Add(this.txtPhone);
             this.Controls.Add(this.lblPhone);
             this.Controls.Add(this.txtName);
@@ -128,7 +101,6 @@ namespace İnternetKafeOtomasyonu.Forms
 
             ((System.ComponentModel.ISupportInitialize)(this.txtName.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPhone.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numBalance.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
         }
@@ -137,8 +109,6 @@ namespace İnternetKafeOtomasyonu.Forms
         private DevExpress.XtraEditors.TextEdit txtName;
         private DevExpress.XtraEditors.LabelControl lblPhone;
         private DevExpress.XtraEditors.TextEdit txtPhone;
-        private DevExpress.XtraEditors.LabelControl lblBalance;
-        private DevExpress.XtraEditors.SpinEdit numBalance;
         private DevExpress.XtraEditors.SimpleButton btnKaydet;
         private DevExpress.XtraEditors.SimpleButton btnIptal;
     }

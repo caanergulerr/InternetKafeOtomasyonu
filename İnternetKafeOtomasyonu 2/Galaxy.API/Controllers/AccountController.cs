@@ -85,7 +85,6 @@ namespace Galaxy.API.Controllers
                 customer.Name,
                 customer.Username,
                 Phone = customer.PhoneNumber,
-                customer.Balance,
                 SessionCount = sessions.Count,
                 TotalSpent = sessions.Sum(s => s.TotalPrice),
                 TotalHours = Math.Round(sessions.Sum(s => (s.EndTime - s.StartTime).TotalHours), 1),

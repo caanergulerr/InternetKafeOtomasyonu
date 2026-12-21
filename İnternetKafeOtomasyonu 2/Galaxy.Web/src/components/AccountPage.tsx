@@ -36,7 +36,7 @@ const SignIn = ({ state }: { state: AccountState }) => {
     return (
         <div className="mx-auto max-w-md py-6 sm:py-12">
             <h1 className="font-display text-3xl font-bold sm:text-4xl">{mode === 'login' ? 'Hesabına gir' : 'Hesap oluştur'}</h1>
-            <p className="mt-3 text-haze">Rezervasyonlarını, bakiyeni ve oynadığın oturumları buradan takip edersin.</p>
+            <p className="mt-3 text-haze">Rezervasyonlarını ve oynadığın oturumları buradan takip edersin.</p>
             <form onSubmit={submit} noValidate className="mt-8 space-y-4 rounded-2xl bg-room p-6">
                 {mode === 'register' && (
                     <>
@@ -85,7 +85,7 @@ const AccountPage = ({ state, onBrowse }: Props) => {
         try { await cancelReservation(id); } catch (err) { setError(apiError(err, 'Rezervasyon iptal edilemedi.')); } finally { setCancelling(null); }
     };
 
-    const stats = [['Bakiye', money(account.balance)], ['Oynanan oturum', String(account.sessionCount)], ['Toplam süre', `${account.totalHours.toLocaleString('tr-TR')} saat`], ['Toplam harcama', money(account.totalSpent)]];
+    const stats = [['Oynanan oturum', String(account.sessionCount)], ['Toplam süre', `${account.totalHours.toLocaleString('tr-TR')} saat`], ['Toplam harcama', money(account.totalSpent)]];
 
     return (
         <div className="py-6 sm:py-10">
@@ -97,15 +97,14 @@ const AccountPage = ({ state, onBrowse }: Props) => {
                 <button type="button" onClick={signOut} className="chip">Çıkış yap</button>
             </div>
 
-            <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
                 {stats.map(([k, v], i) => (
-                    <div key={k} className={`rounded-2xl p-5 ${i === 0 ? 'bg-lamp text-night' : 'bg-room'}`}>
+                    <div key={k} className={`rounded-2xl p-5 ${i === stats.length - 1 ? 'col-span-2 lg:col-span-1' : ''} ${i === 0 ? 'bg-lamp text-night' : 'bg-room'}`}>
                         <dt className={`text-sm ${i === 0 ? 'text-night/75' : 'text-haze'}`}>{k}</dt>
                         <dd className="mt-1 font-display text-xl font-semibold tabular-nums sm:text-2xl">{v}</dd>
                     </div>
                 ))}
             </dl>
-            <p className="mt-3 text-sm text-haze">Bakiye yüklemek için kasaya uğrayabilirsin.</p>
 
             <section className="mt-10" aria-labelledby="res-title">
                 <h2 id="res-title" className="font-display text-xl font-semibold">Rezervasyonlarım</h2>
@@ -147,7 +146,7 @@ const AccountPage = ({ state, onBrowse }: Props) => {
                             <thead className="text-sm text-haze">
                                 <tr className="border-b border-line"><th className="px-5 py-3 font-medium">Tarih</th><th className="px-5 py-3 font-medium">Masa</th><th className="px-5 py-3 font-medium">Süre</th><th className="px-5 py-3 text-right font-medium">Tutar</th></tr>
                             </thead>
-                            <tbody className="tabular-nums">
+                            <tbody className="whitespace-nowrap tabular-nums">
                                 {account.sessions.map(s => {
                                     const start = local(s.startTime), mins = Math.round((local(s.endTime).getTime() - start.getTime()) / 60000);
                                     return (

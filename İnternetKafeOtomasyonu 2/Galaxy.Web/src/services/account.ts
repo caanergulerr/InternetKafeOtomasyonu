@@ -9,7 +9,6 @@ export interface Account {
     name: string;
     username: string;
     phone: string | null;
-    balance: number;
     sessionCount: number;
     totalSpent: number;
     totalHours: number;

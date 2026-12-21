@@ -24,7 +24,7 @@ namespace İnternetKafeOtomasyonu.Forms
             this.colId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colName = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colPhone = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.colBalance = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.colUsername = new DevExpress.XtraGrid.Columns.GridColumn();
 
             ((System.ComponentModel.ISupportInitialize)(this.panelActions)).BeginInit();
             this.panelActions.SuspendLayout();
@@ -81,7 +81,7 @@ namespace İnternetKafeOtomasyonu.Forms
             this.colId,
             this.colName,
             this.colPhone,
-            this.colBalance});
+            this.colUsername});
             this.gridViewCustomers.GridControl = this.gridCustomers;
             this.gridViewCustomers.Name = "gridViewCustomers";
             this.gridViewCustomers.OptionsBehavior.Editable = false;
@@ -107,13 +107,11 @@ namespace İnternetKafeOtomasyonu.Forms
             this.colPhone.Visible = true;
             this.colPhone.VisibleIndex = 2;
 
-            this.colBalance.Caption = "Bakiye";
-            this.colBalance.FieldName = "Balance";
-            this.colBalance.Name = "colBalance";
-            this.colBalance.Visible = true;
-            this.colBalance.VisibleIndex = 3;
-            this.colBalance.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
-            this.colBalance.DisplayFormat.FormatString = "c2";
+            this.colUsername.Caption = "Kullanıcı adı (web)";
+            this.colUsername.FieldName = "Username";
+            this.colUsername.Name = "colUsername";
+            this.colUsername.Visible = true;
+            this.colUsername.VisibleIndex = 3;
 
             // Form
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
@@ -141,6 +139,6 @@ namespace İnternetKafeOtomasyonu.Forms
         private DevExpress.XtraGrid.Columns.GridColumn colId;
         private DevExpress.XtraGrid.Columns.GridColumn colName;
         private DevExpress.XtraGrid.Columns.GridColumn colPhone;
-        private DevExpress.XtraGrid.Columns.GridColumn colBalance;
+        private DevExpress.XtraGrid.Columns.GridColumn colUsername;
     }
 }

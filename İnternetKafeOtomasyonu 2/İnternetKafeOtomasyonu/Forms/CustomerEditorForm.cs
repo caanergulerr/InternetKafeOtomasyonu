@@ -17,7 +17,6 @@ namespace İnternetKafeOtomasyonu.Forms
                 CustomerData = customer;
                 txtName.Text = customer.Name;
                 txtPhone.Text = customer.PhoneNumber;
-                numBalance.Value = customer.Balance;
             }
             else
             {
@@ -35,7 +34,6 @@ namespace İnternetKafeOtomasyonu.Forms
 
             CustomerData.Name = txtName.Text;
             CustomerData.PhoneNumber = txtPhone.Text;
-            CustomerData.Balance = numBalance.Value;
 
             DialogResult = DialogResult.OK;
             Close();
