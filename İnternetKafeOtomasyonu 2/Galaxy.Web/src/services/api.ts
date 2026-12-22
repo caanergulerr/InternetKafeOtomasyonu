@@ -34,16 +34,3 @@ export const createReservation = async (reservation: {
     const response = await api.post('/reservations', reservation);
     return response.data;
 };
-
-export interface Suggestion {
-    computerIds: number[];
-    reason: string;
-    hours: number;
-    game: string | null;
-    usedAi: boolean;
-}
-
-export const suggestSeats = async (text: string) => {
-    const response = await api.post<Suggestion>('/recommendations', { text });
-    return response.data;
-};

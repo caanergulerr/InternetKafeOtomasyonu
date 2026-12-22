@@ -24,7 +24,7 @@ namespace İnternetKafeOtomasyonu.Services
         [Description("Masaların durumunu, ekran kartını ve oyunlarını verir. Boş, dolu veya belirli oyunu olan masalar sorulunca kullan.")]
         public string MasalariListele(
             [Description("bos, dolu, rezerve, kapali veya hepsi")] string durum = "hepsi",
-            [Description("Yalnızca bu oyunun yüklü olduğu masalar. Oyun sorulmadıysa boş bırak.")] string? oyun = null)
+            [Description("Yalnızca bu oyunun yüklü olduğu masalar. Oyun sorulmadıysa boş bırak.")] string oyun = "")
         {
             using var db = new AppDbContext();
             var busy = db.Sessions.Where(s => s.IsActive).Select(s => s.ComputerId).ToHashSet();
@@ -48,7 +48,7 @@ namespace İnternetKafeOtomasyonu.Services
             if (wanted is "bos" or "dolu" or "rezerve" or "kapali") desks = desks.Where(d => d.State == wanted).ToList();
 
             if (desks.Count == 0) return "Bu koşula uyan masa yok.";
-            return $"Toplam {desks.Count} masa:\n" + string.Join("\n", desks.Select(d =>
+            return $"Toplam {desks.Count} masa{(Key(oyun ?? "") is "" or "hepsi" ? "" : $" ({oyun} yüklü)")}:\n" + string.Join("\n", desks.Select(d =>
                 $"{d.Name}: {Label(d.State)}, {d.Gpu ?? "ekran kartı kayıtlı değil"}"
                 + (d.Next != null ? $", rezervasyon {Local(d.Next.StartTime):dd.MM HH:mm}-{Local(d.Next.EndTime):HH:mm}" : "")
                 + (desks.Count <= 5 ? $", oyunlar: {string.Join(", ", d.Games)}" : "")));

@@ -26,12 +26,14 @@ namespace İnternetKafeOtomasyonu.Services
     {
         public static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
 
-        public static IChatClient CreateBaseClient()
+        /// <param name="invokeTools">False when the caller runs the tools itself, as the maintenance agent does.</param>
+        public static IChatClient CreateBaseClient(bool invokeTools = true)
         {
             var settings = AiSettings.Load();
             var http = new HttpClient { BaseAddress = new Uri(settings.Endpoint), Timeout = TimeSpan.FromMinutes(3) };
-            return new ChatClientBuilder(new OllamaApiClient(http, settings.Model))
-                .UseFunctionInvocation(configure: c => c.MaximumIterationsPerRequest = 5)
+            var builder = new ChatClientBuilder(new OllamaApiClient(http, settings.Model));
+            if (invokeTools) builder.UseFunctionInvocation(configure: c => c.MaximumIterationsPerRequest = 5);
+            return builder
                 .ConfigureOptions(o =>
                 {
                     o.Temperature ??= 0.2f;

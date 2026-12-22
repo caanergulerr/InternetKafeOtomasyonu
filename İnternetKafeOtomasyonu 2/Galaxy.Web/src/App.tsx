@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
-import { Computer, Suggestion, fetchComputers } from './services/api';
+import { Computer, fetchComputers } from './services/api';
 import SeatMap from './components/SeatMap';
 import DeskPanel from './components/DeskPanel';
-import SeatAdvisor from './components/SeatAdvisor';
 import AccountPage from './components/AccountPage';
 import { useAccount } from './services/account';
 import { hhmm } from './lib';
@@ -28,7 +27,6 @@ function App() {
     const [game, setGame] = useState<string | null>(null);
     const [gpu, setGpu] = useState('');
     const [cpu, setCpu] = useState('');
-    const [suggestion, setSuggestion] = useState<Suggestion | null>(null);
     const accountState = useAccount();
     const { account } = accountState;
 
@@ -82,14 +80,6 @@ function App() {
     const free = matching.filter(c => c.status === 'Available').length;
     const selected = computers.find(c => c.id === selectedId) ?? null;
 
-    const suggested = suggestion?.computerIds.length ? suggestion.computerIds : null;
-
-    const showSuggestion = (s: Suggestion | null) => {
-        setSuggestion(s);
-        setSelectedId(null);
-        if (s) clear();
-    };
-
     const clear = () => { setGame(null); setGpu(''); setCpu(''); };
 
     return (
@@ -128,22 +118,20 @@ function App() {
                 </div>
             )}
 
-            {computers.length > 0 && <SeatAdvisor suggestion={suggestion} onSuggest={showSuggestion} />}
-
             {computers.length > 0 && (
                 <div className="mb-8">
                     <h2 className="mb-3 font-semibold">Ne oynayacaksın?</h2>
                     <div className="-mx-4 flex gap-2 no-scrollbar overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
                         {games.map(g => (
-                            <button key={g} type="button" className="chip" aria-pressed={game === g} onClick={() => { setSuggestion(null); setGame(game === g ? null : g); }}>{g}</button>
+                            <button key={g} type="button" className="chip" aria-pressed={game === g} onClick={() => setGame(game === g ? null : g)}>{g}</button>
                         ))}
                     </div>
                     <div className="mt-3 flex flex-wrap items-center gap-3">
-                        <select aria-label="Ekran kartı" className="field w-auto max-w-full text-sm" value={gpu} onChange={e => { setSuggestion(null); setGpu(e.target.value); }}>
+                        <select aria-label="Ekran kartı" className="field w-auto max-w-full text-sm" value={gpu} onChange={e => setGpu(e.target.value)}>
                             <option value="">Tüm ekran kartları</option>
                             {gpus.map(x => <option key={x}>{x}</option>)}
                         </select>
-                        <select aria-label="İşlemci" className="field w-auto max-w-full text-sm" value={cpu} onChange={e => { setSuggestion(null); setCpu(e.target.value); }}>
+                        <select aria-label="İşlemci" className="field w-auto max-w-full text-sm" value={cpu} onChange={e => setCpu(e.target.value)}>
                             <option value="">Tüm işlemciler</option>
                             {cpus.map(x => <option key={x}>{x}</option>)}
                         </select>
@@ -155,7 +143,7 @@ function App() {
             <div className="grid items-start gap-8 lg:grid-cols-[1fr_380px]">
                 <main className="rounded-2xl bg-room p-5 sm:p-9">
                     {computers.length > 0 ? (
-                        <SeatMap computers={computers} matches={c => matches(c) && (!suggested || suggested.includes(c.id))} selectedId={selectedId} onSelect={setSelectedId} />
+                        <SeatMap computers={computers} matches={matches} selectedId={selectedId} onSelect={setSelectedId} />
                     ) : (
                         <div className={`grid grid-cols-3 gap-6 sm:grid-cols-4 xl:grid-cols-5 ${failed ? '' : 'animate-pulse'}`} aria-hidden>
                             {Array.from({ length: 20 }, (_, i) => <div key={i} className="aspect-[16/11] rounded-lg bg-desk" />)}
@@ -172,7 +160,7 @@ function App() {
                     <>
                         <div className="fixed inset-0 z-10 bg-night/80 lg:hidden" onClick={() => setSelectedId(null)} aria-hidden />
                         <aside className="fixed inset-x-0 bottom-0 z-20 max-h-[90dvh] overflow-y-auto rounded-t-2xl bg-room lg:sticky lg:top-6 lg:z-auto lg:max-h-[calc(100dvh-3rem)] lg:rounded-2xl">
-                            <DeskPanel key={`${selected.id}-${suggestion?.hours ?? ''}`} computer={selected} initialHours={suggestion?.hours} account={account}
+                            <DeskPanel key={selected.id} computer={selected} account={account}
                                 onClose={() => setSelectedId(null)} onReserved={() => { loadData(); accountState.refresh(); }} onShowAccount={() => go('account')} />
                         </aside>
                     </>

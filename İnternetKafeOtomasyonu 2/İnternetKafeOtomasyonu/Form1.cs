@@ -77,6 +77,9 @@ namespace İnternetKafeOtomasyonu
             Add("Yönetici Raporu",
                 "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='#5c4aa8' d='M6 2h14l6 6v22H6z'/><path fill='#ffffff' d='M10 18h3v8h-3zM15 14h3v12h-3zM20 20h2v6h-2z'/></svg>",
                 () => new ManagerReportForm());
+            Add("Bakım Ajanı",
+                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='#5c4aa8' d='M3 4h26v18H19v4h4v2H9v-2h4v-4H3z'/><path fill='#ffffff' d='M14.500 16.500 9.500 11.500 11.500 9.500 14.500 12.500 20.500 6.500 22.500 8.500z'/></svg>",
+                () => new MaintenanceForm());
             ribbonPage1.Groups.Add(group);
 
             var customers = new DevExpress.XtraBars.BarButtonItem { Caption = "Müşteriler", RibbonStyle = RibbonItemStyles.Large };

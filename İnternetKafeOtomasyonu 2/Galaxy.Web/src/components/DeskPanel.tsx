@@ -6,7 +6,6 @@ import { dayLabel, hhmm, sessionEnd, stateText, upcoming } from '../lib';
 
 interface Props {
     computer: Computer;
-    initialHours?: number;
     account: Account | null;
     onShowAccount: () => void;
     onClose: () => void;
@@ -31,12 +30,12 @@ const errorText = (err: any) => {
     return 'Sunucuya ulaşılamadı. Birazdan yeniden dene.';
 };
 
-const DeskPanel = ({ computer, initialHours, account, onClose, onReserved, onShowAccount }: Props) => {
+const DeskPanel = ({ computer, account, onClose, onReserved, onShowAccount }: Props) => {
     const [initial] = useState(() => firstStart(computer));
     const [name, setName] = useState('');
     const [date, setDate] = useState(toDateInput(initial));
     const [time, setTime] = useState(`${pad(initial.getHours())}:${pad(initial.getMinutes())}`);
-    const [hours, setHours] = useState(initialHours ?? 2);
+    const [hours, setHours] = useState(2);
     const [error, setError] = useState('');
     const [sending, setSending] = useState(false);
     const [done, setDone] = useState<{ start: Date; end: Date } | null>(null);

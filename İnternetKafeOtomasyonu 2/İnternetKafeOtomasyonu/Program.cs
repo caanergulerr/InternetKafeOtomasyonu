@@ -12,8 +12,20 @@ namespace İnternetKafeOtomasyonu
         ///  The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
+            // The maintenance agent starts this program again as its tool server or as the elevated installer
+            if (args.FirstOrDefault() == Services.Maintenance.MaintenanceServer.Argument)
+            {
+                Services.Maintenance.MaintenanceServer.RunAsync().GetAwaiter().GetResult();
+                return;
+            }
+            if (args.FirstOrDefault() == Services.Maintenance.MaintenanceInstaller.Argument)
+            {
+                Environment.ExitCode = Services.Maintenance.MaintenanceInstaller.InstallWindowsUpdates(args.Skip(1).ToArray());
+                return;
+            }
+
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();

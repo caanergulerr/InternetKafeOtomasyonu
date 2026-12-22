@@ -2,8 +2,6 @@ using Galaxy.API.Services;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.AI;
-using OllamaSharp;
 using İnternetKafeOtomasyonu.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,15 +13,6 @@ builder.Services.AddSwaggerGen();
 
 // Configure Database
 builder.Services.AddDbContext<AppDbContext>();
-
-// Seat suggestions use a local Ollama model
-builder.Services.AddSingleton<IChatClient>(_ =>
-    new ChatClientBuilder(new OllamaApiClient(
-            builder.Configuration["Ai:Endpoint"] ?? "http://localhost:11434/",
-            builder.Configuration["Ai:Model"] ?? "qwen3:4b-instruct"))
-        .ConfigureOptions(o => o.Temperature = 0)
-        .Build());
-builder.Services.AddScoped<SeatAdvisor>();
 
 // Customer accounts: signed tokens and a limit on sign-in attempts per address
 builder.Services.AddDataProtection();
