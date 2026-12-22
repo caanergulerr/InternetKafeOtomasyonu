@@ -28,17 +28,20 @@ Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "desktopicon"; Description: "Masaüstüne kısayol ekle"
 
 [Files]
+Source: "yayin\GalaxyNet.cmd"; DestDir: "{app}"; Flags: ignoreversion
 Source: "yayin\Yonetim\*"; DestDir: "{app}\Yonetim"; Flags: recursesubdirs ignoreversion
 Source: "yayin\Web\*"; DestDir: "{app}\Web"; Flags: recursesubdirs ignoreversion
 
 [Icons]
+Name: "{group}\Galaxy Net"; Filename: "{app}\GalaxyNet.cmd"; IconFilename: "{app}\Yonetim\GalaxyNet.Yonetim.exe"; WorkingDir: "{app}"; Flags: runminimized
+Name: "{autodesktop}\Galaxy Net"; Filename: "{app}\GalaxyNet.cmd"; IconFilename: "{app}\Yonetim\GalaxyNet.Yonetim.exe"; WorkingDir: "{app}"; Flags: runminimized; Tasks: desktopicon
 Name: "{group}\Galaxy Net Yönetim"; Filename: "{app}\Yonetim\GalaxyNet.Yonetim.exe"
 Name: "{group}\Galaxy Net Web Sitesi"; Filename: "{app}\Web\WebSitesiniAc.cmd"; WorkingDir: "{app}\Web"
 Name: "{autodesktop}\Galaxy Net Yönetim"; Filename: "{app}\Yonetim\GalaxyNet.Yonetim.exe"; Tasks: desktopicon
 Name: "{autodesktop}\Galaxy Net Web Sitesi"; Filename: "{app}\Web\WebSitesiniAc.cmd"; WorkingDir: "{app}\Web"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Yonetim\GalaxyNet.Yonetim.exe"; Description: "Galaxy Net Yönetim uygulamasını başlat"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\GalaxyNet.cmd"; Description: "Galaxy Net'i başlat (yönetim uygulaması ve web sitesi)"; Flags: nowait postinstall skipifsilent shellexec runminimized
 
 [Code]
 function LocalDbInstalled: Boolean;
